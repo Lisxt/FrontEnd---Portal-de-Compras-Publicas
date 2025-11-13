@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="adm-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <img src="img/logo.png" alt="Portal de Compras Públicas">
+            </div>
+            <ul class="nav-list">
+                <li><a href="#" class="nav-link active" data-target="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-target="usuarios">Usuários</a></li>
+                <li><a href="#" class="nav-link" data-target="compradores">Compradores</a></li>
+                <li><a href="#" class="nav-link" data-target="licitacoes">Licitações</a></li>
+                <li><a href="#" class="nav-link" data-target="documentos">Documentos</a></li>
+                <li><a href="#" class="nav-link" data-target="relatorios">Relatórios</a></li>
+                <li><a href="#" class="nav-link" data-target="feriados">Feriados</a></li>
+                <li><a href="#" class="nav-link" data-target="unidades">Unidades</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link-sair">Sair</a>
+            </div>
+        </nav>
+
+        <main class="content-area">
+            <header class="top-header">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </header>
+
+            <section class="content-page active" id="dashboard-page">
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>Total de Usuários</h4>
+                        <p>1,250</p>
+                    </div>
+                    <div class="card">
+                        <h4>Total de Licitações</h4>
+                        <p>4,200</p>
+                    </div>
+                    <div class="card">
+                        <h4>Total de Unidades</h4>
+                        <p>89</p>
+                    </div>
+                    <div class="card">
+                        <h4>Total de Compradores</h4>
+                        <p>312</p>
+                    </div>
+                </div>
+                </section>
+
+            <section class="content-page" id="usuarios-page">
+                <div class="form-container">
+                    <h3>Cadastro de Usuário</h3>
+                    <form class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="user-nome">Nome</label>
+                            <input type="text" id="user-nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-cpf">CPF</label>
+                            <input type="text" id="user-cpf">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-login">Login</label>
+                            <input type="text" id="user-login">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-cargo">Cargo</label>
+                            <input type="text" id="user-cargo">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email">Email</label>
+                            <input type="email" id="user-email">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-senha">Senha</label>
+                            <input type="password" id="user-senha">
+                        </div>
+                        <div class="form-actions span-2">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                            <button type="button" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="content-page" id="compradores-page">
+                <div class="form-container">
+                    <h3>Cadastrar/Editar Comprador</h3>
+                    <form class="form-grid">
+                        <div class="form-group">
+                            <label for="comp-nome">Nome/Razão Social</label>
+                            <input type="text" id="comp-nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="comp-erp">ERP Utilizado</label>
+                            <input type="text" id="comp-erp">
+                        </div>
+                        <div class="form-group">
+                            <label>Possui Power BI?</label>
+                            <div class="radio-group">
+                                <input type="radio" id="bi-sim" name="powerbi"><label for="bi-sim">Sim</label>
+                                <input type="radio" id="bi-nao" name="powerbi" checked><label for="bi-nao">Não</label>
+                            </div>
+                        </div>
+                        <div class="form-actions span-2">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Compradores Cadastrados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>ERP</th>
+                                <th>Power BI</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Comprador Exemplo 1</td>
+                                <td>SAP</td>
+                                <td>Sim</td>
+                                <td>
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i> Editar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-page" id="licitacoes-page">
+                <div class="form-container">
+                    <h3>Formulário de Licitação</h3>
+                    <form class="form-grid-3">
+                        <div class="form-group">
+                            <label for="lic-titulo">Título/Objeto</label>
+                            <input type="text" id="lic-titulo">
+                        </div>
+                        <div class="form-group"></div> <div class="form-group">
+                            <label for="lic-ativa">Ativa</label>
+                            <input type="text" id="lic-ativa" value="Sim">
+                        </div>
+                        <div class="form-group">
+                            <label for="lic-comprador">Comprador</label>
+                            <input type="text" id="lic-comprador">
+                        </div>
+                        <div class="form-group"></div> <div class="form-group">
+                            <label for="lic-data">Data da Publicação</label>
+                            <input type="date" id="lic-data">
+                        </div>
+                        <div class="form-group">
+                            <label for="lic-pregoeiro">Pregoeiro</label>
+                            <input type="text" id="lic-pregoeiro">
+                        </div>
+                        <div class="form-group"></div> <div class="form-group">
+                            <label for="lic-status">Status</label>
+                            <input type="text" id="lic-status">
+                        </div>
+                        <div class="form-group">
+                            <label for="lic-natureza">Natureza</label>
+                            <input type="text" id="lic-natureza">
+                        </div>
+                        <div class="form-group"></div> <div class="form-group"></div> <div class="form-group">
+                            <label for="lic-ordenador">Ordenador</label>
+                            <input type="text" id="lic-ordenador">
+                        </div>
+                        <div class="form-group"></div> <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Licitações Cadastradas</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nó Processo</th>
+                                <th>Título</th>
+                                <th>Status</th>
+                                <th>Data Publicação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>4,200</td>
+                                <td>Exemplo de Título</td>
+                                <td>Aberto</td>
+                                <td>10/11/2025</td>
+                                <td>
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-page" id="documentos-page">
+                 <div class="form-container">
+                    <h3>Novo Documento</h3>
+                    <form class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="doc-titulo">Título</label>
+                            <input type="text" id="doc-titulo">
+                        </div>
+                        <div class="form-group">
+                            <label for="doc-grupo">Grupo</label>
+                            <input type="text" id="doc-grupo">
+                        </div>
+                         <div class="form-group">
+                            <label for="doc-categoria">Categoria</label>
+                            <input type="text" id="doc-categoria">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="doc-file">Selecionar Arquivo</label>
+                            <input type="file" id="doc-file" class="file-input">
+                        </div>
+                        <div class="form-actions span-2">
+                            <button type="submit" class="btn btn-primary">Salvar Documento</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Documentos Cadastrados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Grupo</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Exemplo.pdf</td>
+                                <td>Grupo 1</td>
+                                <td>Categoria A</td>
+                                <td>10/11/2025</td>
+                                <td>
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-page" id="relatorios-page">
+                <div class="form-container">
+                    <h3>Relatórios</h3>
+                    <p>Página de Relatórios em construção.</p>
+                </div>
+            </section>
+
+            <section class="content-page" id="feriados-page">
+                <div class="form-container">
+                    <h3>Cadastrar novo Feriado</h3>
+                    <form class="form-grid">
+                        <div class="form-group">
+                            <label for="fer-data">Data</label>
+                            <input type="date" id="fer-data">
+                        </div>
+                        <div class="form-group">
+                            <label for="fer-desc">Descrição</label>
+                            <input type="text" id="fer-desc">
+                        </div>
+                        <div class="form-actions span-2">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Feriados Cadastrados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Descrição</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>25/12/2025</td>
+                                <td>Natal</td>
+                                <td>
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>01/01/2026</td>
+                                <td>Ano Novo</td>
+                                <td>
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-page" id="unidades-page">
+                <div class="form-container">
+                    <h3>Formulário de Licitação</h3> 
+                    <form class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="uni-nome">Nome de Unidade</label>
+                            <input type="text" id="uni-nome">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="uni-end">Endereço</label>
+                            <input type="text" id="uni-end">
+                        </div>
+                        <div class="form-group">
+                            <label for="uni-bairro">Bairro</label>
+                            <input type="text" id="uni-bairro">
+                        </div>
+                        <div class="form-group">
+                            <label for="uni-cidade">Cidade</label>
+                            <input type="text" id="uni-cidade">
+                        </div>
+                        <div class="form-group">
+                            <label for="uni-cep">CEP</label>
+                            <input type="text" id="uni-cep">
+                        </div>
+                        <div class="form-group">
+                            <label for="uni-uf">UF</label>
+                            <input type="text" id="uni-uf">
+                        </div>
+                        <div class="form-group">
+                            <label for="uni-tel">Telefone</label>
+                            <input type="tel" id="uni-tel">
+                        </div>
+                        <div class="form-actions span-2">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <h3>Unidades Cadastradas</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Cidade</th>
+                                <th>Comprador</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Unidade Central</td>
+                                <td>Brasília</td>
+                                <td>Comprador Exemplo</td>
+                                <td>
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="delete-modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Exclusão</h3>
+                <button class="btn-icon btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Você tem certeza que deseja excluir este item? Esta ação não pode ser desfeita.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                <button type="button" class="btn btn-delete" id="confirm-delete-btn">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Item</h3>
+                <button class="btn-icon btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Aqui iria um formulário para editar o item selecionado.</p>
+                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="save-changes-btn">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="adm-script.js"></script>
+</body>
+</html>
