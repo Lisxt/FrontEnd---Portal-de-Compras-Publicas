@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Compras Públicas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container screen active" id="login-screen">
+        <div class="branding-panel">
+            <img src="img/logo.png" alt="Portal de Compras Públicas">
+        </div>
+        <div class="form-panel">
+            <div class="form-box">
+                <h2>Acessar Plataforma</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou Login</label>
+                        <input type="text" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha">
+                    </div>
+                    <button type="submit" class="btn-primary" id="login-btn">Entrar</button>
+                    <div class="secondary-links">
+                        <a href="#" id="forgot-link">esqueceu a senha?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container screen" id="recover-screen">
+        <div class="branding-panel">
+            <img src="img/logo.png" alt="Portal de Compras Públicas">
+        </div>
+        <div class="form-panel">
+            <div class="form-box">
+                <h2>Recuperar Senha</h2>
+                <form id="recover-form">
+                    <div class="form-group">
+                        <label for="email-recover">Digite o Email</label>
+                        <input type="email" id="email-recover" name="email-recover">
+                    </div>
+                    <button type="submit" class="btn-primary" id="send-link-btn">Enviar Link</button>
+                    <div class="secondary-links">
+                        <a href="#" id="back-login-link">Voltar ao Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container screen" id="reset-screen">
+        <div class="branding-panel">
+            <img src="img/logo.png" alt="Portal de Compras Públicas">
+        </div>
+        <div class="form-panel">
+            <div class="form-box">
+                <h2>Redefinir Senha</h2>
+                <form id="reset-form">
+                    <div class="form-group">
+                        <label for="new-pass">Nova Senha</label>
+                        <input type="password" id="new-pass" name="new-pass">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-pass">Confirmar Nova Senha</label>
+                        <input type="password" id="confirm-pass" name="confirm-pass">
+                    </div>
+                    <button type="submit" class="btn-primary" id="save-pass-btn">Salvar Nova Senha</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js.js" defer></script>
+</body>
+</html>

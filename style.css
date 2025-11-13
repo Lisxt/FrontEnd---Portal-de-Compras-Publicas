@@ -1,0 +1,164 @@
+/* Importar Fonte (Ex: Montserrat da paleta) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+/* Paleta de Cores */
+:root {
+    --azul-claro: #00a6bcba;
+    --azul-escuro: #00606C;
+    --laranja: #F7A622;
+    --cinza-escuro: #262626;
+    --cinza-claro: #f4f7f6;
+    --branco: #FFFFFF;
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--cinza-claro);
+}
+
+/* -------------------------------------------------
+NOVA LÓGICA DE TELAS
+-------------------------------------------------
+*/
+.screen {
+    display: none; /* Esconde todas as telas por padrão */
+}
+
+.screen.active {
+    display: flex; /* Mostra apenas a tela ativa */
+    min-height: 100vh;
+    width: 100%;
+}
+/* --------------------------------------------- */
+
+
+/* Layout Principal (agora aplicado a .container) */
+.container {
+    /* display: flex; (removido daqui e colocado em .screen.active) */
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Painel da Esquerda (Marca) */
+.branding-panel {
+    flex: 1;
+    background: linear-gradient(135deg, var(--azul-escuro) 50%, var(--azul-claro) 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--branco);
+}
+
+.branding-panel img {
+    max-width: 80%; /* Define que a logo não vai passar de 80% da largura do painel */
+    height: auto;   /* Mantém a proporção da imagem */
+}
+/* Painel da Direita (Formulário) */
+.form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 400px;
+    background: var(--branco);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.form-box h2 {
+    color: var(--azul-escuro);
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Estilos de Formulário */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--cinza-escuro);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Botão Principal */
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--laranja);
+    color: var(--branco);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e69a1f; /* Um tom mais escuro de laranja */
+}
+
+/* Links Secundários */
+.secondary-links {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.secondary-links a {
+    color: var(--azul-escuro);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.secondary-links a:hover {
+    text-decoration: underline;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .screen.active {
+        flex-direction: column;
+    }
+    .branding-panel {
+        min-height: 200px;
+        flex: 0;
+    }
+    .branding-panel h1 {
+        font-size: 2rem;
+    }
+    .form-panel {
+        padding: 1rem;
+    }
+    .form-box {
+        padding: 2rem;
+    }
+}
